@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>El Patrón del Hielo</title>
+<meta name="description" content="Abastecimiento de hielo para locales comerciales, restobares, restaurantes y eventos. Hielo campana cristalino en bolsas de 1 kg a $500 y de 2 kg a $900 desde 30 unidades, con entregas coordinadas en tu local.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#8fd8ff">
+<link rel="canonical" href="https://vipthomass1112-lgtm.github.io/EL-PATRON-DEL-HIELO/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:title" content="El Patrón del Hielo">
+<meta property="og:description" content="Abastecimiento de hielo para locales comerciales, restobares, restaurantes y eventos. Hielo campana cristalino en bolsas de 1 kg a $500 y de 2 kg a $900 desde 30 unidades, con entregas coordinadas en tu local.">
+<meta property="og:url" content="https://vipthomass1112-lgtm.github.io/EL-PATRON-DEL-HIELO/">
+<meta property="og:image" content="https://vipthomass1112-lgtm.github.io/EL-PATRON-DEL-HIELO/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icono.png">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Lilita+One&display=swap" rel="stylesheet">
+<style>
+:root{--cel:#8fd8ff;--azul:#3db3fd;--tinta:#053560;--hielo:#e3f5ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;color-scheme:light;background:#fff;color:var(--tinta);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Lilita One","Arial Black",sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,52px)}
+h3{font-size:24px}
+p{margin:0;max-width:62ch;text-wrap:pretty}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+.w{width:min(1240px,100% - clamp(32px,8vw,120px));margin-inline:auto}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 24px;border:0;border-radius:16px;background:var(--tinta);color:#fff;font:700 17px/1.2 Figtree,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{background:#074a86;transform:translateY(-2px)}
+.btn svg{width:24px;height:24px;flex:none;fill:currentColor}
+
+header{position:sticky;top:0;z-index:20;background:var(--cel)}
+header .w{display:flex;align-items:center;gap:26px;min-height:68px}
+.marca{display:flex;align-items:center;gap:10px;font:400 21px/1 "Lilita One",sans-serif;text-decoration:none;margin-right:auto}
+nav{display:flex;gap:28px;margin-right:auto}
+nav a{font-weight:600;text-decoration:none;padding:10px 0}
+nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}
+
+.hero{position:relative;background:linear-gradient(var(--cel),var(--azul));overflow:clip}
+.hero .w{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:24px;min-height:min(680px,calc(100svh - 68px))}
+.txt{align-self:center;padding:44px 0 150px;display:grid;gap:18px;justify-items:start;position:relative;z-index:3}
+h1{font-size:clamp(46px,7.2vw,92px);line-height:.94}
+h1{position:relative;color:#fff;letter-spacing:.012em;padding:0 .08em .1em 0;text-shadow:0.005em 0.009em 0 #1b86d6,0.011em 0.017em 0 #187bc6,0.017em 0.026em 0 #1570b6,0.022em 0.034em 0 #1265a6,0.027em 0.043em 0 #0f5a96,0.033em 0.051em 0 #0c4f86,0.038em 0.060em 0 #094475,0.044em 0.068em 0 #063965,0.049em 0.077em 0 #053560,0.055em 0.085em 0 #053560,0.060em 0.093em 0 #053560,0.066em 0.102em 0 #053560,.1em .17em .14em #05356070}
+h1::after{content:"El Patrón\A del Hielo";content:"El Patrón\A del Hielo"/"";position:absolute;inset:0;white-space:pre;text-shadow:none;color:transparent;background:linear-gradient(#fff 0 22%,#c3eaff 47%,#fff 50% 68%,#c3eaff 94%);-webkit-background-clip:text;background-clip:text}
+.lema{font-weight:700;font-size:clamp(20px,2.2vw,26px)}
+.acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.fig{position:relative;align-self:end;height:100%;min-height:420px}
+.fig img{position:absolute;bottom:30px;left:50%;width:min(425px,108%);height:auto;max-width:none;translate:-50% 0;animation:resp 5s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes resp{50%{transform:scaleY(1.015) rotate(.6deg)}}
+.cubos{position:absolute;inset:0;pointer-events:none}
+.cubo{position:absolute}
+.pila{z-index:2}
+.flota .cubo{animation:flota var(--d) ease-in-out infinite;opacity:.85}
+@keyframes flota{50%{transform:translateY(-22px) rotate(9deg)}}
+.gota{display:block;width:100%;height:clamp(46px,6vw,84px);margin-top:-1px}
+
+section{padding-block:clamp(52px,7vw,96px)}
+.cab{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px;margin-bottom:28px}
+.cab p{margin-top:10px}
+.tira{overflow:hidden;overflow:clip;padding-block:8px 14px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.tira:active{cursor:grabbing}
+.riel{display:flex;width:max-content;will-change:transform}
+.riel>*{flex:none;margin-right:18px!important}
+.riel img,.riel a{-webkit-user-drag:none}
+.foto{margin:0;width:clamp(230px,25vw,300px)}
+.foto img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:22px;background:var(--hielo)}
+.foto figcaption{font-weight:600;padding-top:10px}
+
+.mil{font:400 clamp(24px,2.8vw,34px)/1.15 "Lilita One",sans-serif;color:#0a7fce}
+.quienes{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center}
+.quienes .mil{margin-top:12px}
+.historia{position:relative;margin-top:26px;border-radius:28px;overflow:hidden;background:var(--hielo)}
+.historia video{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+#sonido{position:absolute;right:14px;bottom:14px;width:48px;height:48px;border:0;border-radius:50%;background:#fff;color:var(--tinta);display:grid;place-items:center;cursor:pointer}
+#sonido svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.quienes>div+div p+p{margin-top:18px}
+.quienes>div+div p:first-child{font-size:clamp(18px,1.7vw,21px);line-height:1.5;font-weight:600}
+.quienes>div+div p:last-child{margin-top:28px;padding:22px 26px;border-radius:24px;background:var(--cel);font-size:19px;font-weight:700;line-height:1.4}
+.sobre{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px)}
+.sobre p+p{margin-top:16px}
+.sobre div p:first-child{font-size:clamp(19px,1.9vw,23px);line-height:1.45;font-weight:600}
+
+.brinda{background:var(--hielo)}
+.campana{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);margin-top:30px;background:var(--cel);border-radius:28px;overflow:hidden}
+.campana img{width:100%;height:100%;max-height:480px;object-fit:cover;object-position:50% 70%}
+.campana>div{align-self:center;padding:clamp(22px,4vw,56px)}
+.campana h3{font-size:clamp(34px,4.6vw,58px)}.campana p{margin-top:14px;font-size:clamp(17px,1.6vw,20px)}
+.brinda ul{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.brinda li svg{width:92px;height:92px;margin-bottom:14px}
+.brinda li p{margin-top:8px}
+
+.reels{background:var(--azul);background:linear-gradient(var(--azul),#6cc7ff)}
+.reel{position:relative;width:clamp(210px,21.5vw,296px);aspect-ratio:9/16;border-radius:24px;overflow:hidden;background:var(--tinta);color:#fff;text-decoration:none;box-shadow:0 12px 0 -4px #05356030;transition:transform .25s}
+.reel:hover{transform:translateY(-6px)}
+.reel video{width:100%;height:100%;object-fit:cover}
+.reel span{position:absolute;inset:auto 0 0;padding:64px 16px 16px;font-weight:700;line-height:1.25;background:linear-gradient(transparent,#021f3ae0)}
+.reel small{display:block;font-size:14px;font-weight:600;margin-top:4px;text-decoration:underline;text-underline-offset:3px}
+.reel.mas{background:#fff;color:var(--tinta)}.mas b{position:relative;z-index:1;display:block;padding:24px 20px;font:400 26px/1.1 "Lilita One",sans-serif}.mas img{position:absolute;left:50%;translate:-50% 0;bottom:58px;width:72%;height:auto}.mas span{background:var(--tinta);color:#fff;padding:14px 16px}
+.reel i{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.reel i svg{width:16px;fill:var(--tinta);margin-left:3px}
+
+.ped{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.desde{font-size:20px;font-weight:600;margin-top:12px}
+.precios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.precios>div{background:var(--hielo);border-radius:24px;overflow:hidden}
+.precios img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 78%}
+.precios p{padding:16px 18px 20px}.precios strong{display:block;font-size:18px}
+.precios b{display:block;font:400 clamp(44px,5.4vw,68px)/1.05 "Lilita One",sans-serif;color:#0a7fce}
+.nota{margin-top:26px}
+.nota h3{margin-bottom:8px}
+form{background:var(--cel);border-radius:28px;padding:clamp(22px,3vw,38px);display:grid;gap:20px}
+fieldset{border:0;margin:0;padding:0;display:flex;gap:10px}
+legend,.lb{font-weight:700;margin-bottom:8px;display:block;padding:0}
+fieldset label{flex:1;cursor:pointer}
+fieldset input{position:absolute;opacity:0}
+fieldset span{display:grid;place-items:center;min-height:54px;border-radius:14px;background:#fff;font-weight:700;border:3px solid #fff}
+fieldset input:checked+span{border-color:var(--tinta);background:var(--tinta);color:#fff}
+fieldset input:focus-visible+span{outline:3px solid var(--tinta);outline-offset:3px}
+.cant{display:flex;gap:10px}
+.cant button{flex:none;width:54px;height:54px;border:0;border-radius:14px;background:#fff;color:var(--tinta);font:700 26px/1 Figtree;cursor:pointer}
+input.t{width:100%;min-height:54px;border:0;border-radius:14px;background:#fff;color:var(--tinta);font:600 18px Figtree,sans-serif;padding:0 16px}
+.cant input{text-align:center;-moz-appearance:textfield}
+input.t::placeholder{color:#466a88;opacity:1;font-weight:400}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+.lb small{font-size:14px;font-weight:400}
+form h4{margin:0;font:400 21px/1.1 "Lilita One",sans-serif}form h4:not(:first-of-type){margin-top:8px}
+.cant button:disabled{opacity:.45;cursor:default}
+.mal{display:none;margin-top:6px;font-size:15px;font-weight:700;color:#a3101f}
+.falta .mal{display:block}.falta input{box-shadow:0 0 0 3px #a3101f}
+#f{scroll-margin-top:8px}
+.wsp{transition:opacity .2s,transform .2s}.wsp.fuera{opacity:0;pointer-events:none;visibility:hidden}
+#aviso{font-weight:600;font-size:18px;min-height:52px}
+
+.mision{background:var(--tinta);color:#fff;position:relative;overflow:clip}
+.mision .w{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:32px;align-items:end}
+.mision p{font-size:clamp(20px,2.3vw,28px);line-height:1.4;margin:18px 0 30px}
+.mision section{padding:0}
+.mision .g{font:400 clamp(26px,3.2vw,40px)/1.15 "Lilita One",sans-serif;color:var(--cel);max-width:22ch}
+.mision img{justify-self:center;height:clamp(240px,30vw,400px);width:auto;margin-bottom:calc(clamp(52px,7vw,96px)*-1.2)}
+footer{background:var(--hielo);padding:34px 0 104px}
+footer .w{display:flex;flex-wrap:wrap;gap:14px 34px;align-items:center}
+footer .marca{margin-right:auto}
+footer a:not(.marca){font-weight:600;padding:8px 0}
+.wsp{position:fixed;right:18px;bottom:18px;z-index:30;width:62px;height:62px;border-radius:50%;padding:0;box-shadow:0 0 0 4px #fff}
+.wsp svg{width:32px;height:32px}
+
+@media(max-width:900px){.flota .cubo:nth-child(5){display:none}.brinda ul{grid-template-columns:repeat(2,minmax(0,1fr))}.ped,.sobre,.quienes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){
+body{font-size:16px}
+header .w{min-height:56px;width:auto;margin-inline:14px;gap:10px}
+nav{flex:1;justify-content:space-between;gap:6px;margin:0}nav a{font-size:clamp(12.5px,3.7vw,15px);padding:14px 0;white-space:nowrap}
+.hero .w{width:auto;margin-inline:16px;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:0;min-height:clamp(390px,112vw,480px)}
+.txt{padding:14px 0 92px;gap:12px}h1{font-size:clamp(36px,11.6vw,54px)}.lema{font-size:clamp(13px,3.9vw,18px);white-space:nowrap}
+.fig{min-height:0}.fig img{width:clamp(156px,49vw,216px);bottom:30px;left:53%}
+.flota .cubo{scale:.6}.pila{scale:.62;transform-origin:50% 100%;inset-inline:-31%}
+.acc{display:grid;gap:8px;margin-top:2px;width:min(100%,196px)}.acc .btn{min-height:48px;padding:8px 12px;font-size:14px;border-radius:14px;justify-content:center;text-align:left}
+section{padding-block:48px}.cab{gap:14px;margin-bottom:18px}
+.foto{width:78vw}.reel{width:66vw}.riel>*{margin-right:14px!important}
+.brinda ul{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:26px}
+.brinda li{display:grid;grid-template-columns:68px minmax(0,1fr);column-gap:18px}.brinda li svg{width:68px;height:68px;margin:0;grid-row:1/3}.brinda li p{margin-top:4px}h3{font-size:21px}.brinda li h3{align-self:end}.campana{grid-template-columns:minmax(0,1fr);border-radius:24px;margin-top:22px}.campana img{height:auto;aspect-ratio:auto}.campana h3{font-size:34px}
+form{border-radius:24px;margin-inline:-4px}.dos{grid-template-columns:minmax(0,1fr)}#aviso{min-height:0}#enviar{padding-inline:12px}
+.mision .w{grid-template-columns:minmax(0,1fr)}.mision img{height:250px;margin-bottom:-52px}
+footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}footer .w{display:grid;gap:4px;justify-items:start}
+.wsp{right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#cdefff"/></linearGradient>
+<linearGradient id="g2" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#d3f1ff"/><stop offset="1" stop-color="#7fcdfb"/></linearGradient>
+<linearGradient id="g3" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#9adafd"/><stop offset="1" stop-color="#4fb6f3"/></linearGradient>
+<symbol id="cubo" viewBox="0 0 120 130">
+<path d="M52 5q8-5 16 0l42 23q8 5 8 13v46q0 9-8 14l-42 24q-8 5-16 0L10 101q-8-5-8-14V41q0-8 8-13z" fill="#fff"/>
+<path d="M54 11q6-3 12 0l39 22q5 3 0 6L66 61q-6 3-12 0L15 39q-5-3 0-6z" fill="url(#g1)"/>
+<path d="M8 47q0-5 5-2l39 22q5 3 5 9v41q0 6-5 3L13 98q-5-3-5-8z" fill="url(#g2)"/>
+<path d="M112 47q0-5-5-2L68 67q-5 3-5 9v41q0 6 5 3l39-22q5-3 5-8z" fill="url(#g3)"/>
+<path d="M17 59v24M17 91v2" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M36 34l20-11" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M76 104l22-13M88 78l12-7" stroke="#d3f1ff" stroke-width="4" stroke-linecap="round" opacity=".8" fill="none"/>
+</symbol>
+<symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200zM16.500 14c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.3-.4.7-1.300.1-.2 0-.3 0-.4l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.900 2.900 0 0 0-.9 2.200 5 5 0 0 0 1.100 2.700 11.500 11.500 0 0 0 4.400 3.900c1.600.7 2.300.8 3.100.6.5 0 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.5-.3z"/></symbol>
+</defs></svg>
+
+<header><div class="w">
+<nav aria-label="Secciones"><a href="#entregas">Entregas</a><a href="#servicio">Servicio</a><a href="#reels">Reels</a><a href="#pedido">Por mayor</a><a href="#nosotros">Nosotros</a></nav>
+</div></header>
+
+<main>
+<div class="hero" id="inicio">
+<div class="cubos flota" id="flota" aria-hidden="true"></div>
+<div class="w">
+<div class="txt">
+<h1>El Patrón<br>del Hielo</h1>
+<p class="lema">Tu proveedor de confianza.</p>
+<div class="acc"><a class="btn" href="#f"><svg aria-hidden="true"><use href="#wa"/></svg>Haz tu pedido por WhatsApp</a></div>
+</div>
+<div class="fig"><img src="img/patron.webp" alt="Mascota de El Patrón del Hielo, de brazos cruzados" fetchpriority="high"></div>
+</div>
+<div class="cubos pila" id="pila" aria-hidden="true"></div>
+</div>
+
+<section id="entregas">
+<div class="w cab"><div><h2>Entregas</h2><p class="mil">+300 entregas y 50 clientes</p></div></div>
+<div class="tira" id="fotos" tabindex="0" role="region" aria-label="Fotos de entregas"></div>
+</section>
+
+<section style="padding-top:0"><div class="w sobre">
+<h2>Mantén tu negocio siempre abastecido</h2>
+<div><p>En El Patrón del Hielo nos especializamos en brindar soluciones de abastecimiento de hielo para locales comerciales, restobares, restaurantes, eventos y todo tipo de negocios que necesiten mantener sus operaciones siempre abastecidas.</p>
+<p>Nuestro compromiso es entregar un servicio confiable, responsable y de calidad, facilitando el abastecimiento de nuestros clientes mediante entregas coordinadas directamente en sus locales o negocios.</p></div>
+</div></section>
+
+<section class="brinda" id="servicio"><div class="w">
+<h2>¿Qué brindamos?</h2>
+<div class="campana"><img src="img/campana-nieve.jpg" alt="Cubos de hielo campana cristalinos sobre la nieve" width="1332" height="1181" loading="lazy">
+<div><h3>Hielo campana cristalino</h3><p>Nuestro tipo de hielo es <strong>hielo campana</strong>: cubos con forma de campana, <strong>cristalinos</strong> y transparentes, listos para servir en tu negocio.</p></div></div>
+<ul>
+<li><svg viewBox="0 0 96 96" aria-hidden="true"><use href="#cubo" x="0" y="34" width="54" height="58"/><use href="#cubo" x="42" y="34" width="54" height="58"/><use href="#cubo" x="21" y="0" width="54" height="58"/></svg><h3>Abastecimiento de hielo</h3><p>Productos para cubrir las necesidades de tu negocio.</p></li>
+<li><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M4 26q0-6 6-6h44q6 0 6 6v46H4z" fill="#3db3fd"/><path d="M60 36h16q4 0 6 4l9 15q1 2 1 5v12H60z" fill="#053560"/><path d="M67 43h8l7 13H67z" fill="#e3f5ff"/><use href="#cubo" x="16" y="28" width="32" height="35"/><circle cx="22" cy="74" r="10" fill="#053560"/><circle cx="22" cy="74" r="4" fill="#fff"/><circle cx="74" cy="74" r="10" fill="#053560" stroke="#e3f5ff" stroke-width="3"/><circle cx="74" cy="74" r="4" fill="#fff"/></svg><h3>Servicio de despacho</h3><p>Llevamos el hielo directamente hasta tu local.</p></li>
+<li><svg viewBox="0 0 96 96" aria-hidden="true"><rect x="8" y="14" width="80" height="74" rx="12" fill="#fff"/><path d="M8 26q0-12 12-12h56q12 0 12 12v10H8z" fill="#3db3fd"/><path d="M28 6v16M68 6v16" stroke="#053560" stroke-width="7" stroke-linecap="round"/><path d="M30 62l13 13 24-26" fill="none" stroke="#053560" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Coordinación de pedidos</h3><p>Organizamos las entregas con anticipación.</p></li>
+<li><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 5l36 13v26q0 32-36 47Q12 76 12 44V18z" fill="#fff"/><path d="M48 14l28 10v20q0 25-28 37Q20 69 20 44V24z" fill="#3db3fd"/><path d="M33 47l11 11 20-22" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Compromiso y responsabilidad</h3><p>Buscamos ser un proveedor de confianza para cada cliente.</p></li>
+</ul></div></section>
+
+<section class="reels" id="reels">
+<div class="w cab"><div><h2>Míranos en acción</h2><p>Toca un reel para verlo completo en Instagram.</p></div></div>
+<div class="tira" id="videos" tabindex="0" role="region" aria-label="Reels de Instagram"></div>
+</section>
+
+<section id="pedido"><div class="w ped">
+<div><h2>Precios por mayor</h2>
+<p class="desde">Desde 30 unidades, en nuestros dos formatos.</p>
+<div class="precios">
+<div><img src="img/almacen-1kg.jpg" alt="Bolsa de hielo de 1 kg" width="900" height="1200" loading="lazy"><p><strong>Bolsa de 1 kg</strong><b>$500</b>por unidad</p></div>
+<div><img src="img/minimarket-2kg.jpg" alt="Bolsa de hielo de 2 kg" width="900" height="1200" loading="lazy"><p><strong>Bolsa de 2 kg</strong><b>$900</b>por unidad</p></div>
+</div>
+<div class="nota"><h3>Delivery a acordar con nosotros</h3><p>El día, la hora y el despacho se coordinan directamente contigo por WhatsApp, según tu ubicación y la cantidad de tu pedido.</p></div>
+</div>
+<form id="f" novalidate>
+<h3>Haz tu pedido</h3>
+<h4>Tus datos</h4>
+<div class="dos">
+<div><label class="lb" for="nom">Nombre y apellido</label><input class="t" id="nom" autocomplete="name" autocapitalize="words" aria-required="true" aria-describedby="e-nom"><span class="mal" id="e-nom">Escribe tu nombre y tu apellido.</span></div>
+<div><label class="lb" for="tel">Número de teléfono</label><input class="t" id="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="9 1234 5678" aria-required="true" aria-describedby="e-tel"><span class="mal" id="e-tel">Escribe un teléfono válido, por ejemplo 9 1234 5678.</span></div>
+<div><label class="lb" for="c">Dirección de entrega</label><input class="t" id="c" autocomplete="street-address" placeholder="Calle, n.º, comuna" aria-required="true" aria-describedby="e-c"><span class="mal" id="e-c">Escribe la dirección de entrega.</span></div>
+<div><label class="lb" for="neg">Tu negocio <small>(opcional)</small></label><input class="t" id="neg" autocomplete="organization"></div>
+</div>
+<h4>Tu pedido</h4>
+<fieldset><legend>Formato de bolsa</legend>
+<label><input type="radio" name="fmt" id="f1" value="1 kg" checked><span>1 kg a $500</span></label>
+<label><input type="radio" name="fmt" id="f2" value="2 kg"><span>2 kg a $900</span></label></fieldset>
+<div><label class="lb" for="n">Cantidad de unidades <small>(mínimo 30)</small></label><div class="cant"><button type="button" data-p="-5" aria-label="Quitar 5">−</button><input class="t" id="n" type="number" inputmode="numeric" min="30" value="30" aria-describedby="e-n"><button type="button" data-p="5" aria-label="Agregar 5">+</button></div><span class="mal" id="e-n">El pedido mínimo es de 30 unidades.</span></div>
+<p id="aviso" aria-live="polite"></p>
+<a class="btn" id="enviar" href="https://wa.me/56922586446"><svg aria-hidden="true"><use href="#wa"/></svg>Preparar mensaje en WhatsApp</a>
+</form>
+</div></section>
+
+<section class="mision"><div class="w">
+<div><h2>Nuestra misión</h2><p>Hacer que nunca te falte hielo, entregándote un servicio práctico, eficiente y pensado para facilitar el funcionamiento de tu negocio.</p>
+<div class="g">Nosotros ponemos el hielo, tú te encargas de hacer crecer tu negocio.</div></div>
+<img src="img/patron.webp" alt="" loading="lazy">
+</div></section>
+
+<section id="nosotros"><div class="w quienes">
+<div><h2>¿Quiénes somos?</h2><p class="mil">El Patrón del Hielo – Producción y distribución de hielo</p>
+<div class="historia"><video id="historia" src="reels/historia.mp4" poster="reels/historia.jpg" width="720" height="960" muted loop playsinline preload="none" aria-label="Video de la historia de El Patrón del Hielo, desde las cubetas hasta las máquinas de hielo"></video>
+<button type="button" id="sonido" aria-pressed="false" aria-label="Activar sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path id="ondas" d="M17 9.5l5 5m0-5l-5 5"/></svg></button></div></div>
+<div><p>En El Patrón del Hielo somos un emprendimiento familiar dedicado a la producción y distribución de hielo de alta calidad. Nacimos en 2025, impulsados por el entusiasmo, la ambición y las ganas de construir un negocio propio. Fundado por padre e hijo, nuestro proyecto comenzó desde cero, con pequeñas inversiones y una gran visión de futuro.</p>
+<p>Nuestros primeros pasos fueron produciendo hielo en cubetas, trabajando con recursos limitados, pero con la convicción de que podíamos llegar mucho más lejos. Gracias al esfuerzo, la perseverancia y la reinversión constante, logramos modernizar nuestro proceso de producción, incorporando máquinas automatizadas y sistemas de filtración de agua que nos permiten obtener hielo cristalino, limpio y de excelente calidad.</p>
+<p>Hoy seguimos creciendo y mejorando nuestros procesos para ofrecer soluciones de abastecimiento de hielo a negocios, locales comerciales, restaurantes, bares y emprendimientos que necesitan un proveedor confiable.</p>
+<p>En El Patrón del Hielo creemos en el trabajo constante, la innovación y la calidad como pilares fundamentales de nuestro crecimiento. Nuestra historia comenzó con poco, pero nuestras ganas de avanzar siguen siendo las mismas.</p>
+<p>El Patrón del Hielo: producción, calidad y distribución de hielo. Un emprendimiento familiar que crece con cada desafío.</p></div>
+</div></section>
+</main>
+
+<footer><div class="w">
+<a class="marca" href="#inicio">El Patrón del Hielo</a>
+<span>Graneros y San Francisco</span>
+<a data-wa href="https://wa.me/56922586446">WhatsApp +56 9 2258 6446</a>
+<a href="https://www.instagram.com/elpatron_delhielo">Instagram @elpatron_delhielo</a>
+</div></footer>
+<a class="btn wsp" href="#f" aria-label="Hacer un pedido por WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const TEL='56922586446',IG='https://www.instagram.com/elpatron_delhielo/reel/';
+const wa=t=>`https://wa.me/${TEL}?text=${encodeURIComponent(t)}`;
+const calma=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// Para agregar una foto: guárdala en img/ y suma una línea aquí.
+const FOTOS=[['almacen-1kg','Bolsa de 1 kg en almacén'],['local-noche','Hielo para la noche'],['minimarket-2kg','Bolsa de 2 kg en minimarket'],['la-cabana','Entrega en La Cabaña'],['local-cerro','Llegamos hasta tu local'],['almacen-barrio','Almacén de barrio abastecido'],['reparto-tarde','Reparto de la tarde']];
+// Para agregar un reel: código del enlace, archivo en reels/ y título.
+const REELS=[['DgI7UkdPtCk','mayor','Hielo al por mayor'],['DdY-77zxUxI','celebrar','Listos para celebrar'],['Ddwb-sIxWzZ','pide','Pide tu hielo']];
+
+$('#fotos').innerHTML=FOTOS.map(([f,t])=>`<figure class="foto"><img src="img/${f}.jpg" alt="${t}" width="900" height="1200" draggable="false"><figcaption>${t}</figcaption></figure>`).join('');
+$('#videos').innerHTML=REELS.map(([id,f,t])=>`<a class="reel" draggable="false" href="${IG+id}/"><video src="reels/${f}.mp4" poster="reels/${f}.jpg" muted loop playsinline preload="none"></video><i><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M1 1l14 8-14 8z"/></svg></i><span>${t}<small>Ver en Instagram</small></span></a>`).join('')+`<a class="reel mas" draggable="false" href="https://www.instagram.com/elpatron_delhielo"><b>Más videos en nuestro Instagram</b><img src="img/patron.webp" alt=""><span>@elpatron_delhielo<small>Ver perfil</small></span></a>`;
+$$('[data-wa]').forEach(a=>a.href=wa('Hola, tengo una consulta.'));
+
+// Cubos: [izquierda %, abajo px, tamaño px, giro]
+const cubo=([x,y,s,r])=>`<svg class="cubo" style="left:${x}%;bottom:${y}px;width:${s}px;height:${s*1.083}px;rotate:${r}deg;--d:${5+x%4}s"><use href="#cubo"/></svg>`;
+$('#pila').innerHTML=[[-3,-50,130,-8],[7,-66,110,14],[16,-48,96,-12],[25,-62,120,6],[35,-58,104,-16],[44,-50,126,10],[54,-40,130,-6],[63,-20,118,12],[72,-34,146,-10],[82,-16,128,8],[91,-40,150,-14],[58,-70,120,20],[67,-74,130,-4],[87,-76,130,16]].map(cubo).join('');
+$('#flota').innerHTML=[[46,430,60,18],[53,250,44,-20],[93,470,70,-12],[90,280,48,24],[2,590,42,14],[38,600,36,-10]].map(cubo).join('').replace(/bottom:(\d+)px/g,(_,b)=>`bottom:${b/6.8}%`);
+
+// Carruseles: avanzan sin parar en bucle; al tocarlos se detienen y luego siguen solos.
+const VELOCIDAD=45,PAUSA=3500; // píxeles por segundo y milisegundos detenido
+$$('.tira').forEach(t=>{
+  const videos=t.id==='videos',base=t.innerHTML;
+  let riel,largo=1,copias=0,x=0,meta=null,inercia=0,hasta=0,visible=false,antes=0,dedo=null,movio=false;
+  const ver=videos?new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.15}):null;
+  const arma=()=>{
+    if(!riel){t.innerHTML='<div class="riel"></div>';riel=t.firstChild;riel.innerHTML=base;copias=1}
+    largo=riel.scrollWidth/copias;
+    const faltan=Math.ceil(t.clientWidth/largo)+1-copias;
+    for(let i=0;i<faltan;i++){
+      const m=document.createElement('template');m.innerHTML=base;
+      for(const e of m.content.children){e.setAttribute('aria-hidden','true');if(e.href)e.tabIndex=-1}
+      riel.append(m.content);copias++;
+    }
+    largo=riel.scrollWidth/copias;
+    if(ver)riel.querySelectorAll('video').forEach(v=>{v.muted=true;ver.observe(v)});
+  };
+  const descansa=()=>hasta=performance.now()+PAUSA;
+  const cuadro=ahora=>{
+    const dt=Math.min(.05,(ahora-antes)/1000);antes=ahora;
+    if(visible||meta!==null){
+      if(dedo===null){
+        if(meta!==null){const f=meta-x;if(Math.abs(f)<.5){x=meta;meta=null}else x+=f*Math.min(1,dt*9)}
+        else if(Math.abs(inercia)>12){x+=inercia*dt;inercia*=Math.pow(.04,dt)}
+        else if(ahora>hasta)x+=VELOCIDAD*dt;
+      }
+      const v=((x%largo)+largo)%largo;
+      if(meta!==null)meta+=v-x;
+      x=v;riel.style.transform=`translate3d(${-x}px,0,0)`;
+    }
+    requestAnimationFrame(cuadro);
+  };
+  const paso=d=>{
+    const ancho=riel.children[1].offsetLeft-riel.children[0].offsetLeft;
+    inercia=0;meta=(Math.round((meta??x)/ancho)+d)*ancho;
+    if(calma){x=meta;meta=null}
+    descansa();
+  };
+  t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();paso(1)}if(e.key==='ArrowLeft'){e.preventDefault();paso(-1)}});
+  t.addEventListener('focusin',e=>{if(e.target!==t&&e.target.matches(':focus-visible')){inercia=0;meta=e.target.offsetLeft-riel.offsetLeft-20;hasta=Infinity}});
+  t.addEventListener('focusout',descansa);
+  // Tocar detiene; arrastrar mueve; al soltar espera y sigue.
+  t.addEventListener('pointerdown',e=>{if(e.button)return;dedo={id:e.pointerId,x0:e.clientX,x:e.clientX,t:e.timeStamp};movio=false;meta=null;inercia=0;descansa()});
+  addEventListener('pointermove',e=>{
+    if(!dedo||e.pointerId!==dedo.id)return;
+    if(!movio&&Math.abs(e.clientX-dedo.x0)<8)return;
+    movio=true;const d=dedo.x-e.clientX,dt=Math.max(1,e.timeStamp-dedo.t);
+    x+=d;inercia=.6*inercia+.4*(d/dt*1000);dedo.x=e.clientX;dedo.t=e.timeStamp;
+  });
+  const suelta=e=>{if(dedo&&e.pointerId===dedo.id){if(e.timeStamp-dedo.t>90)inercia=0;inercia=Math.max(-1600,Math.min(1600,inercia));dedo=null;descansa()}};
+  addEventListener('pointerup',suelta);addEventListener('pointercancel',suelta);
+  t.addEventListener('click',e=>{if(movio){e.preventDefault();e.stopPropagation();movio=false}},true);
+  arma();
+  const talla=new ResizeObserver(arma);talla.observe(t);
+  const ojo=new IntersectionObserver(([e])=>visible=e.isIntersecting);ojo.observe(t);
+  requestAnimationFrame(cuadro);
+});
+
+// Video de la historia: parte solo y sin sonido
+{
+  const v=$('#historia'),b=$('#sonido');v.muted=true;
+  const mira=new IntersectionObserver(([e])=>e.isIntersecting?v.play().catch(()=>{}):v.pause(),{threshold:.2});mira.observe(v);
+  b.onclick=()=>{
+    v.muted=!v.muted;v.play().catch(()=>{});
+    b.setAttribute('aria-pressed',!v.muted);b.setAttribute('aria-label',v.muted?'Activar sonido':'Silenciar');
+    $('#ondas').setAttribute('d',v.muted?'M17 9.5l5 5m0-5l-5 5':'M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11');
+  };
+}
+
+// Pedido
+const PRECIO={'1 kg':500,'2 kg':900},MINIMO=30;
+const n=$('#n'),DATOS=['nom','tel','c','neg'],dato=k=>$('#'+k).value.trim().replace(/\s+/g,' ');
+const BIEN={
+  nom:v=>v.split(' ').filter(x=>/\p{L}{2}/u.test(x)).length>1,
+  tel:v=>/^[\d\s+()-]+$/.test(v)&&/^(56)?\d{9}$/.test(v.replace(/\D/g,'')),
+  c:v=>v.length>4,
+  n:v=>/^\d+$/.test(v)&&+v>=MINIMO
+};
+const plata=v=>'$'+String(v).replace(/\B(?=(\d{3})+$)/g,'.');
+const caja=k=>($('#'+k).closest('.cant')||$('#'+k)).parentNode;
+const revisa=k=>{const ok=BIEN[k](dato(k));caja(k).classList.toggle('falta',!ok);$('#'+k).setAttribute('aria-invalid',!ok);return ok};
+const arma=()=>{
+  const q=parseInt(n.value)||0,f=$('[name=fmt]:checked').value,total=q>=MINIMO?plata(q*PRECIO[f]):'',bolsas=`${q} bolsas de ${f}`;
+  $('#aviso').textContent=total?`Total: ${total} por ${bolsas}. El delivery se acuerda aparte.`:'';
+  $('[data-p="-5"]').disabled=q<=MINIMO;
+  $('#enviar').href=wa(['Hola, quiero hacer un pedido de hielo.','',`*Nombre:* ${dato('nom')}`,`*Pedido:* ${bolsas}`,total&&`*Total:* ${total} sin delivery`,`*Dirección:* ${dato('c')}`,dato('neg')&&`*Negocio:* ${dato('neg')}`,`*Teléfono:* ${dato('tel')}`,'','¿Coordinamos el delivery?'].filter((x,i)=>x||i===1||i===8).join('\n'));
+};
+$('#f').addEventListener('input',e=>{const k=e.target.id;if(BIEN[k]&&caja(k).classList.contains('falta'))revisa(k);arma()});
+$('#f').addEventListener('change',e=>{if(BIEN[e.target.id]&&e.target.value)revisa(e.target.id)});
+$('#f').addEventListener('submit',e=>{e.preventDefault();$('#enviar').click()});
+$('#enviar').addEventListener('click',e=>{
+  arma();
+  const malos=Object.keys(BIEN).filter(k=>!revisa(k));
+  if(malos.length){e.preventDefault();$('#'+malos[0]).focus()}
+});
+$$('[data-p]').forEach(b=>b.onclick=()=>{n.value=Math.max(MINIMO,(parseInt(n.value)||0)+ +b.dataset.p);revisa('n');arma()});
+const cerca=new IntersectionObserver(([e])=>$('.wsp').classList.toggle('fuera',e.isIntersecting));cerca.observe($('#f'));
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({n:n.value,k:$('#f2').checked,d:DATOS.map(k=>$('#'+k).value)}));
+const pon=d=>{if(d?.n){n.value=d.n;$('#f2').checked=!!d.k;d.d?.forEach((v,i)=>$('#'+DATOS[i]).value=v)}arma()};
+hot?.ready?hot.ready(pon):pon(hot?.data);
+arma();
+}
+</script>
+</body>
+</html>
